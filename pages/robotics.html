@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robotics — ElectroBasics</title>
+  <meta name="description" content="Servo motors, DC motors, robot car chassis and robotics components for your DIY robot projects.">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+</head>
+<body>
+  <div id="header-placeholder"></div>
+
+  <div class="page-hero" style="background:linear-gradient(135deg,#7f1d1d 0%,#dc2626 100%);">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">›</span>
+        <span class="current">Robotics</span>
+      </nav>
+      <h1>🤖 Robotics</h1>
+      <p>Servo motors, DC motors, chassis kits — build your first robot from scratch</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="category-page-layout">
+      <aside class="category-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-card-header">Categories</div>
+          <div class="sidebar-card-body" style="display:flex;flex-direction:column;gap:.25rem;">
+            <a href="starter-kits.html"    class="sidebar-cat-link" data-cat="starter-kits">🧰 Starter Kits <span class="sidebar-cat-count">5</span></a>
+            <a href="microcontrollers.html" class="sidebar-cat-link" data-cat="microcontrollers">🔧 Microcontrollers <span class="sidebar-cat-count">5</span></a>
+            <a href="sensors.html"          class="sidebar-cat-link" data-cat="sensors">📡 Sensors <span class="sidebar-cat-count">7</span></a>
+            <a href="modules.html"          class="sidebar-cat-link" data-cat="modules">⚡ Modules <span class="sidebar-cat-count">6</span></a>
+            <a href="robotics.html"         class="sidebar-cat-link active" data-cat="robotics">🤖 Robotics <span class="sidebar-cat-count">3</span></a>
+            <a href="tools.html"            class="sidebar-cat-link" data-cat="tools">🔩 Tools <span class="sidebar-cat-count">4</span></a>
+          </div>
+        </div>
+        <div class="sidebar-card" style="background:#fef2f2;border-color:#dc2626;">
+          <div class="sidebar-card-body">
+            <p style="font-size:.8rem;font-weight:600;color:#dc2626;margin-bottom:.5rem;">🤖 Build a Robot Car</p>
+            <p style="font-size:.75rem;color:var(--gray-600);margin-bottom:.75rem;">Follow our step-by-step tutorial to build your first obstacle-avoiding robot car.</p>
+            <a href="learn.html" class="btn btn-sm btn-full" style="background:#dc2626;color:white;border-color:#dc2626;">Read Tutorial</a>
+          </div>
+        </div>
+      </aside>
+      <div class="category-main">
+        <p class="results-info" id="results-count">Loading products…</p>
+        <div class="filter-bar">
+          <button class="filter-btn active">All</button>
+          <button class="filter-btn">Servo Motors</button>
+          <button class="filter-btn">DC Motors</button>
+          <button class="filter-btn">Chassis</button>
+          <div class="filter-sort">
+            Sort:
+            <select id="sort-select" aria-label="Sort products">
+              <option value="default">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+        <div class="products-grid" id="products-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+  <script src="../data/products-data.js"></script>
+  <script src="../data/tutorials-data.js"></script>
+  <script src="../scripts/components.js"></script>
+  <script src="../scripts/products.js"></script>
+  <script src="../scripts/cart.js"></script>
+  <script src="../scripts/main.js"></script>
+  <script>
+    initPage({ basePath: '../', activeNav: 'shop', page: 'category', data: 'robotics' });
+  </script>
+</body>
+</html>

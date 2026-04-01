@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Microcontrollers — ElectroBasics</title>
+  <meta name="description" content="Shop Arduino, ESP32, ESP8266, Raspberry Pi Pico and more microcontroller boards for beginners and hobbyists.">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+</head>
+<body>
+  <div id="header-placeholder"></div>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">›</span>
+        <span class="current">Microcontrollers</span>
+      </nav>
+      <h1>🔧 Microcontrollers</h1>
+      <p>Arduino, ESP32, Raspberry Pi Pico and more — choose the brain for your next project</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="category-page-layout">
+
+      <!-- Sidebar -->
+      <aside class="category-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-card-header">Categories</div>
+          <div class="sidebar-card-body" style="display:flex;flex-direction:column;gap:.25rem;">
+            <a href="starter-kits.html"     class="sidebar-cat-link" data-cat="starter-kits">🧰 Starter Kits <span class="sidebar-cat-count">5</span></a>
+            <a href="microcontrollers.html"  class="sidebar-cat-link active" data-cat="microcontrollers">🔧 Microcontrollers <span class="sidebar-cat-count">5</span></a>
+            <a href="sensors.html"           class="sidebar-cat-link" data-cat="sensors">📡 Sensors <span class="sidebar-cat-count">7</span></a>
+            <a href="modules.html"           class="sidebar-cat-link" data-cat="modules">⚡ Modules <span class="sidebar-cat-count">6</span></a>
+            <a href="robotics.html"          class="sidebar-cat-link" data-cat="robotics">🤖 Robotics <span class="sidebar-cat-count">3</span></a>
+            <a href="tools.html"             class="sidebar-cat-link" data-cat="tools">🔩 Tools <span class="sidebar-cat-count">4</span></a>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sidebar-card-header">Price Range</div>
+          <div class="sidebar-card-body">
+            <div class="price-range-inputs">
+              <input type="number" placeholder="Min" min="0" id="price-min">
+              <span class="price-range-sep">—</span>
+              <input type="number" placeholder="Max" min="0" id="price-max">
+            </div>
+            <button class="btn btn-outline btn-sm btn-full" style="margin-top:.75rem;" onclick="filterByPrice()">Apply</button>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sidebar-card-header">Min Rating</div>
+          <div class="sidebar-card-body">
+            <div class="rating-filter">
+              <label class="rating-filter-item"><input type="radio" name="rating" value="0" checked> All ratings</label>
+              <label class="rating-filter-item"><input type="radio" name="rating" value="4"> ★★★★☆ &amp; up</label>
+              <label class="rating-filter-item"><input type="radio" name="rating" value="4.5"> ★★★★★ 4.5+</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-card" style="background:var(--blue-light);border-color:var(--blue);">
+          <div class="sidebar-card-body">
+            <p style="font-size:.8rem;font-weight:600;color:var(--blue);margin-bottom:.5rem;">📚 Need help choosing?</p>
+            <p style="font-size:.75rem;color:var(--gray-600);margin-bottom:.75rem;">Read our beginner guide to picking the right microcontroller.</p>
+            <a href="learn.html" class="btn btn-primary btn-sm btn-full">Read Guide</a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <div class="category-main">
+        <p class="results-info" id="results-count">Loading products…</p>
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="beginner">Beginner Pick</button>
+          <button class="filter-btn" data-filter="wifi">Wi-Fi / IoT</button>
+          <div class="filter-sort">
+            Sort:
+            <select id="sort-select" aria-label="Sort products">
+              <option value="default">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="products-grid" id="products-grid"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="../data/products-data.js"></script>
+  <script src="../data/tutorials-data.js"></script>
+  <script src="../scripts/components.js"></script>
+  <script src="../scripts/products.js"></script>
+  <script src="../scripts/cart.js"></script>
+  <script src="../scripts/main.js"></script>
+  <script>
+    initPage({ basePath: '../', activeNav: 'shop', page: 'category', data: 'microcontrollers' });
+  </script>
+</body>
+</html>

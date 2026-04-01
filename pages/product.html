@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — ElectroBasics</title>
+  <meta name="description" content="View product details, features, and specifications on ElectroBasics.">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+</head>
+<body>
+  <div id="header-placeholder"></div>
+
+  <div id="product-content">
+    <section class="product-detail-section">
+      <div class="container">
+
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb" style="margin-bottom:2rem;color:var(--gray-500);">
+          <a href="../index.html">Home</a>
+          <span class="sep">›</span>
+          <span class="current" style="color:var(--gray-400);">Loading…</span>
+        </nav>
+
+        <div class="product-detail-grid">
+
+          <!-- Gallery -->
+          <div class="product-gallery">
+            <div class="product-main-img" id="product-main-img" aria-label="Product image">
+              <div class="spinner"></div>
+            </div>
+            <div class="product-img-thumbs" id="product-thumbs">
+              <div class="product-thumb active" id="thumb-1"></div>
+              <div class="product-thumb" id="thumb-2"></div>
+              <div class="product-thumb" id="thumb-3"></div>
+            </div>
+          </div>
+
+          <!-- Info panel -->
+          <div class="product-info-panel">
+            <div id="product-badge" style="margin-bottom:.75rem;"></div>
+            <div class="product-info-category" id="product-category-tag" style="color:var(--blue);"></div>
+            <h1 class="product-info-title" id="product-title">Loading…</h1>
+
+            <div class="product-info-rating" id="product-rating">
+              <div class="stars">★★★★★</div>
+              <span class="rating-value">—</span>
+              <span class="rating-count">Loading…</span>
+            </div>
+
+            <div class="product-info-price" id="product-price">
+              <span class="price-current">—</span>
+            </div>
+
+            <p class="product-description" id="product-description">Loading product details…</p>
+
+            <!-- Features -->
+            <p class="product-features-title">What's included / Key specs</p>
+            <ul class="product-features-list" id="product-features">
+              <li class="product-feature-item">
+                <span class="feature-check">✓</span>
+                Loading…
+              </li>
+            </ul>
+
+            <!-- Stock status -->
+            <div class="product-stock" style="margin-bottom:1.25rem;">
+              <span class="stock-dot"></span>
+              In Stock — Ready to ship
+            </div>
+
+            <!-- Quantity + Add to cart -->
+            <div class="product-add-section">
+              <div class="qty-selector">
+                <button class="qty-btn" id="qty-minus" aria-label="Decrease quantity">−</button>
+                <input class="qty-value" type="number" id="product-qty" value="1" min="1" max="99" aria-label="Quantity" style="border:none;text-align:center;font-weight:700;font-size:1rem;width:40px;">
+                <button class="qty-btn" id="qty-plus" aria-label="Increase quantity">+</button>
+              </div>
+              <button class="btn btn-primary btn-lg" id="add-to-cart-btn" style="flex:1;">🛒 Add to Cart</button>
+            </div>
+
+            <button class="btn btn-outline btn-full" onclick="showToast('💖 Saved to wishlist!','success')">♡ Save to Wishlist</button>
+
+            <!-- Trust badges -->
+            <div class="product-trust-badges">
+              <div class="product-trust-item">
+                <span class="icon">🚚</span>
+                <span>Free shipping over $35</span>
+              </div>
+              <div class="product-trust-item">
+                <span class="icon">🔒</span>
+                <span>Secure checkout</span>
+              </div>
+              <div class="product-trust-item">
+                <span class="icon">🔄</span>
+                <span>30-day returns</span>
+              </div>
+              <div class="product-trust-item">
+                <span class="icon">📦</span>
+                <span>Same-day dispatch</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabs: Description / Specs / Tutorials / Reviews -->
+    <section class="product-tabs-section">
+      <div class="container">
+        <div class="tab-nav" role="tablist">
+          <button class="tab-btn active" data-tab="description" role="tab" aria-selected="true">Description</button>
+          <button class="tab-btn" data-tab="specs" role="tab" aria-selected="false">Specifications</button>
+          <button class="tab-btn" data-tab="tutorials" role="tab" aria-selected="false">Tutorials</button>
+          <button class="tab-btn" data-tab="reviews" role="tab" aria-selected="false">Reviews</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-description" role="tabpanel">
+          <div style="max-width:720px;">
+            <h3 style="margin-bottom:1rem;">About this product</h3>
+            <p id="tab-desc-text" style="color:var(--gray-600);line-height:1.8;font-size:1rem;margin-bottom:1.5rem;">Loading…</p>
+            <h4 style="margin-bottom:.75rem;">Features &amp; Specifications</h4>
+            <ul id="tab-features-list" style="display:flex;flex-direction:column;gap:.5rem;"></ul>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-specs" role="tabpanel">
+          <div style="max-width:600px;">
+            <h3 style="margin-bottom:1rem;">Technical Specifications</h3>
+            <div style="border:1.5px solid var(--gray-200);border-radius:var(--r-lg);overflow:hidden;">
+              <table style="width:100%;border-collapse:collapse;font-size:.875rem;">
+                <tbody id="specs-table">
+                  <tr style="background:var(--gray-50);">
+                    <td style="padding:.75rem 1rem;font-weight:600;border-bottom:1px solid var(--gray-200);width:40%;">Loading…</td>
+                    <td style="padding:.75rem 1rem;border-bottom:1px solid var(--gray-200);">—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-tutorials" role="tabpanel">
+          <h3 style="margin-bottom:1rem;">Related Tutorials</h3>
+          <div class="grid grid-3" id="product-tutorials-grid" style="gap:1.25rem;"></div>
+          <div style="margin-top:1.5rem;">
+            <a href="learn.html" class="btn btn-outline">Browse All Tutorials →</a>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-reviews" role="tabpanel">
+          <h3 style="margin-bottom:1.5rem;">Customer Reviews</h3>
+          <div style="display:grid;grid-template-columns:220px 1fr;gap:2rem;align-items:start;max-width:720px;">
+            <div style="text-align:center;background:var(--gray-100);border-radius:var(--r-lg);padding:1.5rem;">
+              <div style="font-size:3.5rem;font-weight:800;color:var(--dark);" id="review-score">4.8</div>
+              <div class="stars" style="justify-content:center;font-size:1.1rem;margin:.5rem 0;">★★★★★</div>
+              <div style="font-size:.8rem;color:var(--gray-500);" id="review-count">Based on 1,247 reviews</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:.75rem;">
+              <!-- Star bars -->
+              <div style="display:flex;align-items:center;gap:.75rem;font-size:.8rem;">
+                <span style="width:30px;text-align:right;">5★</span>
+                <div style="flex:1;height:8px;background:var(--gray-200);border-radius:4px;overflow:hidden;"><div style="width:78%;height:100%;background:var(--warning);border-radius:4px;"></div></div>
+                <span style="color:var(--gray-500);">78%</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:.75rem;font-size:.8rem;">
+                <span style="width:30px;text-align:right;">4★</span>
+                <div style="flex:1;height:8px;background:var(--gray-200);border-radius:4px;overflow:hidden;"><div style="width:14%;height:100%;background:var(--warning);border-radius:4px;"></div></div>
+                <span style="color:var(--gray-500);">14%</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:.75rem;font-size:.8rem;">
+                <span style="width:30px;text-align:right;">3★</span>
+                <div style="flex:1;height:8px;background:var(--gray-200);border-radius:4px;overflow:hidden;"><div style="width:5%;height:100%;background:var(--warning);border-radius:4px;"></div></div>
+                <span style="color:var(--gray-500);">5%</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:.75rem;font-size:.8rem;">
+                <span style="width:30px;text-align:right;">2★</span>
+                <div style="flex:1;height:8px;background:var(--gray-200);border-radius:4px;overflow:hidden;"><div style="width:2%;height:100%;background:var(--warning);border-radius:4px;"></div></div>
+                <span style="color:var(--gray-500);">2%</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:.75rem;font-size:.8rem;">
+                <span style="width:30px;text-align:right;">1★</span>
+                <div style="flex:1;height:8px;background:var(--gray-200);border-radius:4px;overflow:hidden;"><div style="width:1%;height:100%;background:var(--warning);border-radius:4px;"></div></div>
+                <span style="color:var(--gray-500);">1%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sample reviews -->
+          <div style="margin-top:2rem;display:flex;flex-direction:column;gap:1.25rem;max-width:680px;">
+            <div style="padding:1.25rem;border:1.5px solid var(--gray-200);border-radius:var(--r-lg);">
+              <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;">
+                <div style="width:36px;height:36px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;">MK</div>
+                <div>
+                  <div style="font-weight:600;font-size:.875rem;">Mike K.</div>
+                  <div style="color:var(--warning);font-size:.8rem;">★★★★★ <span style="color:var(--gray-400);margin-left:.25rem;">Verified Purchase</span></div>
+                </div>
+              </div>
+              <p style="font-size:.875rem;color:var(--gray-700);line-height:1.65;">Perfect for beginners! The documentation is excellent and it worked straight out of the box. Used it for my first Arduino project and couldn't be happier. Would definitely recommend to anyone starting out.</p>
+            </div>
+            <div style="padding:1.25rem;border:1.5px solid var(--gray-200);border-radius:var(--r-lg);">
+              <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;">
+                <div style="width:36px;height:36px;border-radius:50%;background:var(--orange);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;">SL</div>
+                <div>
+                  <div style="font-weight:600;font-size:.875rem;">Sarah L.</div>
+                  <div style="color:var(--warning);font-size:.8rem;">★★★★★ <span style="color:var(--gray-400);margin-left:.25rem;">Verified Purchase</span></div>
+                </div>
+              </div>
+              <p style="font-size:.875rem;color:var(--gray-700);line-height:1.65;">Great quality and fast shipping! This is my third purchase from ElectroBasics and they never disappoint. The tutorials linked on the product page are really helpful too.</p>
+            </div>
+            <div style="padding:1.25rem;border:1.5px solid var(--gray-200);border-radius:var(--r-lg);">
+              <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;">
+                <div style="width:36px;height:36px;border-radius:50%;background:#7c3aed;color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;">TR</div>
+                <div>
+                  <div style="font-weight:600;font-size:.875rem;">Tom R.</div>
+                  <div style="color:var(--warning);font-size:.8rem;">★★★★☆ <span style="color:var(--gray-400);margin-left:.25rem;">Verified Purchase</span></div>
+                </div>
+              </div>
+              <p style="font-size:.875rem;color:var(--gray-700);line-height:1.65;">Really solid product. Works exactly as described. I bought this for a school project and it performed perfectly. The price is very fair compared to other stores.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-section">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:2rem;">
+          <h2>You might also like</h2>
+          <p style="color:var(--gray-600);margin-top:.5rem;">More products from the same category</p>
+        </div>
+        <div class="grid grid-auto" id="related-products-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="../data/products-data.js"></script>
+  <script src="../data/tutorials-data.js"></script>
+  <script src="../scripts/components.js"></script>
+  <script src="../scripts/products.js"></script>
+  <script src="../scripts/cart.js"></script>
+  <script src="../scripts/main.js"></script>
+  <script>
+    initPage({ basePath: '../', activeNav: 'shop', page: 'product' });
+
+    // Populate tab description & specs from product data after init
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const params = new URLSearchParams(window.location.search);
+        const product = getProductById(params.get('id'));
+        if (!product) return;
+
+        // Tab description
+        const tabDesc = document.getElementById('tab-desc-text');
+        if (tabDesc) tabDesc.textContent = product.description;
+
+        const tabFeatures = document.getElementById('tab-features-list');
+        if (tabFeatures && product.features) {
+          tabFeatures.innerHTML = product.features.map(f =>
+            `<li style="display:flex;align-items:flex-start;gap:.5rem;font-size:.9rem;color:var(--gray-700);">
+              <span style="color:var(--blue);font-weight:700;margin-top:1px;">✓</span>${f}
+            </li>`
+          ).join('');
+        }
+
+        // Specs table
+        const specsTable = document.getElementById('specs-table');
+        if (specsTable && product.features) {
+          specsTable.innerHTML = product.features.map((f, i) => {
+            const parts = f.split(':');
+            const key   = parts.length > 1 ? parts[0].trim() : `Spec ${i+1}`;
+            const val   = parts.length > 1 ? parts.slice(1).join(':').trim() : f;
+            return `<tr style="${i % 2 === 0 ? 'background:var(--gray-50)' : ''}">
+              <td style="padding:.65rem 1rem;font-weight:600;border-bottom:1px solid var(--gray-200);">${key}</td>
+              <td style="padding:.65rem 1rem;border-bottom:1px solid var(--gray-200);color:var(--gray-600);">${val}</td>
+            </tr>`;
+          }).join('');
+        }
+
+        // Review score
+        const scoreEl = document.getElementById('review-score');
+        const countEl = document.getElementById('review-count');
+        if (scoreEl) scoreEl.textContent = product.rating;
+        if (countEl) countEl.textContent = `Based on ${product.reviews.toLocaleString()} reviews`;
+
+        // Thumb images
+        const meta = CATEGORY_META[product.category] || {};
+        ['thumb-1','thumb-2','thumb-3'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = `<span style="font-size:1.2rem;">${meta.icon || '📦'}</span>`;
+        });
+
+        // Product tutorials
+        const tGrid = document.getElementById('product-tutorials-grid');
+        if (tGrid && typeof TUTORIALS !== 'undefined') {
+          const related = TUTORIALS.filter(t =>
+            t.relatedProducts && t.relatedProducts.includes(product.id)
+          ).slice(0, 3);
+          if (related.length > 0) {
+            tGrid.innerHTML = related.map(t => renderTutorialCard(t, '../')).join('');
+          } else {
+            tGrid.innerHTML = `<p style="color:var(--gray-500);font-size:.875rem;grid-column:1/-1;">No specific tutorials yet — <a href="learn.html" style="color:var(--blue);">browse all tutorials</a>.</p>`;
+          }
+        }
+      }, 100);
+    });
+  </script>
+</body>
+</html>

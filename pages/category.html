@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — ElectroBasics</title>
+  <meta name="description" content="Browse all ElectroBasics products by category.">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+</head>
+<body>
+  <div id="header-placeholder"></div>
+
+  <!-- Dynamic hero injected by JS -->
+  <div class="page-hero" id="category-page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">›</span>
+        <span class="current" id="hero-category-name">Shop</span>
+      </nav>
+      <h1 id="hero-title">All Products</h1>
+      <p id="hero-subtitle">Browse our full range of components and kits</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="category-page-layout">
+
+      <!-- Sidebar -->
+      <aside class="category-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-card-header">Categories</div>
+          <div class="sidebar-card-body" style="display:flex;flex-direction:column;gap:.25rem;">
+            <a href="starter-kits.html"    class="sidebar-cat-link" data-cat="starter-kits">🧰 Starter Kits <span class="sidebar-cat-count">5</span></a>
+            <a href="microcontrollers.html" class="sidebar-cat-link" data-cat="microcontrollers">🔧 Microcontrollers <span class="sidebar-cat-count">5</span></a>
+            <a href="sensors.html"          class="sidebar-cat-link" data-cat="sensors">📡 Sensors <span class="sidebar-cat-count">7</span></a>
+            <a href="modules.html"          class="sidebar-cat-link" data-cat="modules">⚡ Modules <span class="sidebar-cat-count">6</span></a>
+            <a href="robotics.html"         class="sidebar-cat-link" data-cat="robotics">🤖 Robotics <span class="sidebar-cat-count">3</span></a>
+            <a href="tools.html"            class="sidebar-cat-link" data-cat="tools">🔩 Tools <span class="sidebar-cat-count">4</span></a>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sidebar-card-header">Price Range</div>
+          <div class="sidebar-card-body">
+            <div class="price-range-inputs">
+              <input type="number" placeholder="Min" min="0" id="price-min">
+              <span class="price-range-sep">—</span>
+              <input type="number" placeholder="Max" min="0" id="price-max">
+            </div>
+            <button class="btn btn-outline btn-sm btn-full" style="margin-top:.75rem;">Apply</button>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sidebar-card-header">Min Rating</div>
+          <div class="sidebar-card-body">
+            <div class="rating-filter">
+              <label class="rating-filter-item"><input type="radio" name="rating" value="0" checked> All ratings</label>
+              <label class="rating-filter-item"><input type="radio" name="rating" value="4"> ★★★★☆ &amp; up</label>
+              <label class="rating-filter-item"><input type="radio" name="rating" value="4.5"> ★★★★★ 4.5+</label>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <div class="category-main">
+        <p class="results-info" id="results-count"></p>
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <div class="filter-sort">
+            Sort:
+            <select id="sort-select" aria-label="Sort products">
+              <option value="default">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+        <div class="products-grid" id="products-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="../data/products-data.js"></script>
+  <script src="../data/tutorials-data.js"></script>
+  <script src="../scripts/components.js"></script>
+  <script src="../scripts/products.js"></script>
+  <script src="../scripts/cart.js"></script>
+  <script src="../scripts/main.js"></script>
+  <script>
+    // Read category from URL: category.html?cat=sensors
+    const urlParams  = new URLSearchParams(window.location.search);
+    const categoryId = urlParams.get('cat') || 'microcontrollers';
+    const meta       = {
+      'microcontrollers': { label: 'Microcontrollers', icon: '🔧', color: '#007BFF' },
+      'sensors':          { label: 'Sensors',          icon: '📡', color: '#7C3AED' },
+      'modules':          { label: 'Modules',          icon: '⚡', color: '#0D9488' },
+      'robotics':         { label: 'Robotics',         icon: '🤖', color: '#DC2626' },
+      'tools':            { label: 'Tools',            icon: '🔩', color: '#4B5563' },
+      'starter-kits':     { label: 'Starter Kits',    icon: '🧰', color: '#FF7A00' },
+    }[categoryId] || { label: 'Products', icon: '📦', color: '#007BFF' };
+
+    // Update hero
+    document.getElementById('hero-category-name').textContent = meta.label;
+    document.getElementById('hero-title').textContent = `${meta.icon} ${meta.label}`;
+    document.getElementById('category-page-hero').style.background =
+      `linear-gradient(135deg, ${meta.color}cc 0%, ${meta.color} 100%)`;
+
+    initPage({ basePath: '../', activeNav: 'shop', page: 'category', data: categoryId });
+  </script>
+</body>
+</html>

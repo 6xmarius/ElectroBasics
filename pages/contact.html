@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — ElectroBasics</title>
+  <meta name="description" content="Get in touch with the ElectroBasics team. We're here to help with orders, product questions, and tutorials.">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+</head>
+<body>
+  <div id="header-placeholder"></div>
+
+  <!-- Hero -->
+  <div class="page-hero">
+    <div class="container">
+      <h1>✉️ Contact Us</h1>
+      <p>Have a question? We're here to help — usually within 24 hours.</p>
+    </div>
+  </div>
+
+  <!-- Contact layout -->
+  <div class="container">
+    <div class="contact-layout">
+
+      <!-- Info panel -->
+      <div>
+        <div class="contact-info-card">
+          <h3>Get in touch</h3>
+          <p>Whether you need help with an order, have a product question, or want to suggest a tutorial — we'd love to hear from you.</p>
+          <div class="contact-info-items">
+            <div class="contact-info-item">
+              <div class="contact-info-icon">📧</div>
+              <div>
+                <span class="contact-info-label">Email</span>
+                <span class="contact-info-value">hello@electrobasics.com</span>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon">💬</div>
+              <div>
+                <span class="contact-info-label">Live Chat</span>
+                <span class="contact-info-value">Mon–Fri, 9am–5pm EST</span>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon">⏱</div>
+              <div>
+                <span class="contact-info-label">Response Time</span>
+                <span class="contact-info-value">Within 24 hours</span>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon">🌍</div>
+              <div>
+                <span class="contact-info-label">Location</span>
+                <span class="contact-info-value">Ships worldwide from USA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Community card -->
+        <div class="contact-info-card" style="margin-top:1.25rem;background:linear-gradient(135deg,#0a1628 0%,#0f2344 100%);color:var(--white);border-color:rgba(0,123,255,.3);">
+          <h3 style="color:var(--white);margin-bottom:.5rem;">💬 Join our Community</h3>
+          <p style="color:rgba(255,255,255,.65);font-size:.875rem;margin-bottom:1.25rem;">Get instant help from experienced makers on our Discord server. Ask questions, share projects, and learn together.</p>
+          <a href="#" class="btn btn-primary btn-full">Join Discord Server</a>
+        </div>
+
+        <!-- FAQ teaser -->
+        <div class="contact-info-card" style="margin-top:1.25rem;">
+          <h4 style="margin-bottom:.75rem;">🔎 Quick Answers</h4>
+          <div style="display:flex;flex-direction:column;gap:.5rem;">
+            <a href="../index.html#faq" style="font-size:.875rem;color:var(--blue);font-weight:500;">→ Shipping &amp; delivery info</a>
+            <a href="../index.html#faq" style="font-size:.875rem;color:var(--blue);font-weight:500;">→ Return &amp; refund policy</a>
+            <a href="../index.html#faq" style="font-size:.875rem;color:var(--blue);font-weight:500;">→ Which board is right for me?</a>
+            <a href="learn.html" style="font-size:.875rem;color:var(--blue);font-weight:500;">→ Browse tutorials</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact form -->
+      <div class="contact-form-card">
+        <h3>Send us a message</h3>
+        <p>Fill out the form below and we'll get back to you as soon as possible.</p>
+
+        <form id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="contact-name">Full Name *</label>
+              <input class="form-control" type="text" id="contact-name" name="name" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contact-email">Email Address *</label>
+              <input class="form-control" type="email" id="contact-email" name="email" placeholder="john@example.com" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="contact-subject">Subject *</label>
+            <select class="form-control" id="contact-subject" name="subject" required>
+              <option value="" disabled selected>Select a topic…</option>
+              <option value="order">Order / Shipping Issue</option>
+              <option value="product">Product Question</option>
+              <option value="tutorial">Tutorial Request</option>
+              <option value="returns">Returns &amp; Refunds</option>
+              <option value="wholesale">Wholesale / Bulk Order</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="contact-order">Order Number (optional)</label>
+            <input class="form-control" type="text" id="contact-order" name="order" placeholder="EB-12345">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="contact-message">Message *</label>
+            <textarea class="form-control" id="contact-message" name="message" placeholder="Tell us how we can help…" rows="6" required></textarea>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;">
+            <input type="checkbox" id="contact-newsletter" name="newsletter" style="accent-color:var(--blue);width:16px;height:16px;">
+            <label for="contact-newsletter" style="font-size:.8rem;color:var(--gray-600);cursor:pointer;">Subscribe to our newsletter for tutorials and exclusive deals</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg">Send Message →</button>
+
+          <p style="font-size:.75rem;color:var(--gray-500);text-align:center;margin-top:1rem;">
+            🔒 Your information is secure and will never be shared with third parties.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ section -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2>Common Questions</h2>
+        <p>Quick answers before you reach out</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">
+            How long does shipping take?
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Standard shipping takes 3–7 business days within the USA. Express (1–2 days) and international shipping options are available at checkout. Orders placed before 2pm EST Mon–Fri are dispatched same day.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            My component isn't working — what should I do?
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">First, check our tutorials for wiring diagrams and code examples. Most issues are wiring mistakes! If the component is genuinely faulty, contact us with your order number and a description — we'll send a replacement at no charge.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            Do you offer bulk / wholesale pricing?
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes! We offer discounts for schools, universities, makerspaces, and bulk orders. Select "Wholesale / Bulk Order" in the form above and tell us what you need — we'll get back to you with pricing within 24 hours.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            Can I request a specific tutorial or product?
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Absolutely! Select "Tutorial Request" or "Other" in the subject field above and describe what you'd like. We read every message and popular requests go straight onto our content calendar.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="../data/products-data.js"></script>
+  <script src="../data/tutorials-data.js"></script>
+  <script src="../scripts/components.js"></script>
+  <script src="../scripts/products.js"></script>
+  <script src="../scripts/cart.js"></script>
+  <script src="../scripts/main.js"></script>
+  <script>
+    initPage({ basePath: '../', activeNav: 'contact', page: 'contact' });
+  </script>
+</body>
+</html>

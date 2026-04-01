@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modules — ElectroBasics</title>
+  <meta name="description" content="Relay modules, motor drivers, OLED displays, 7-segment displays, buzzers and more for your Arduino projects.">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+</head>
+<body>
+  <div id="header-placeholder"></div>
+
+  <div class="page-hero" style="background:linear-gradient(135deg,#064e3b 0%,#0d9488 100%);">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">›</span>
+        <span class="current">Modules</span>
+      </nav>
+      <h1>⚡ Modules</h1>
+      <p>Relay boards, motor drivers, displays, and more — expand what your microcontroller can do</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="category-page-layout">
+      <aside class="category-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-card-header">Categories</div>
+          <div class="sidebar-card-body" style="display:flex;flex-direction:column;gap:.25rem;">
+            <a href="starter-kits.html"    class="sidebar-cat-link" data-cat="starter-kits">🧰 Starter Kits <span class="sidebar-cat-count">5</span></a>
+            <a href="microcontrollers.html" class="sidebar-cat-link" data-cat="microcontrollers">🔧 Microcontrollers <span class="sidebar-cat-count">5</span></a>
+            <a href="sensors.html"          class="sidebar-cat-link" data-cat="sensors">📡 Sensors <span class="sidebar-cat-count">7</span></a>
+            <a href="modules.html"          class="sidebar-cat-link active" data-cat="modules">⚡ Modules <span class="sidebar-cat-count">6</span></a>
+            <a href="robotics.html"         class="sidebar-cat-link" data-cat="robotics">🤖 Robotics <span class="sidebar-cat-count">3</span></a>
+            <a href="tools.html"            class="sidebar-cat-link" data-cat="tools">🔩 Tools <span class="sidebar-cat-count">4</span></a>
+          </div>
+        </div>
+        <div class="sidebar-card">
+          <div class="sidebar-card-header">Module Type</div>
+          <div class="sidebar-card-body" style="display:flex;flex-direction:column;gap:.25rem;">
+            <a class="sidebar-cat-link active" href="#">All Modules</a>
+            <a class="sidebar-cat-link" href="#">Relay Boards</a>
+            <a class="sidebar-cat-link" href="#">Motor Drivers</a>
+            <a class="sidebar-cat-link" href="#">Displays</a>
+            <a class="sidebar-cat-link" href="#">Audio</a>
+          </div>
+        </div>
+      </aside>
+      <div class="category-main">
+        <p class="results-info" id="results-count">Loading products…</p>
+        <div class="filter-bar">
+          <button class="filter-btn active">All</button>
+          <button class="filter-btn">Relay</button>
+          <button class="filter-btn">Motor Driver</button>
+          <button class="filter-btn">Display</button>
+          <div class="filter-sort">
+            Sort:
+            <select id="sort-select" aria-label="Sort products">
+              <option value="default">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+        <div class="products-grid" id="products-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+  <script src="../data/products-data.js"></script>
+  <script src="../data/tutorials-data.js"></script>
+  <script src="../scripts/components.js"></script>
+  <script src="../scripts/products.js"></script>
+  <script src="../scripts/cart.js"></script>
+  <script src="../scripts/main.js"></script>
+  <script>
+    initPage({ basePath: '../', activeNav: 'shop', page: 'category', data: 'modules' });
+  </script>
+</body>
+</html>
